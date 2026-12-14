@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->enum('status', ['preparing', 'shipped', 'received'])->default('preparing');
+            $table->enum('payment_method', ['cach_on_delivery', 'shamcash']);
+             $table->enum('payment_status', ['unpaid', 'paid'])->default('unpaid');
+              $table->string('delivery_location');
+               $table->text('notes')->nullable();
+
             $table->timestamps();
         });
     }
