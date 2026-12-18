@@ -16,6 +16,7 @@ class Book extends Model
         'quantity',
         'price',
         'description',
+        'cover',
     ];
 
     protected $table = 'books';
