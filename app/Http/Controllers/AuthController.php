@@ -2,67 +2,60 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\LoginRequest;
+use App\Http\Requests\RegisterRequest;
+use App\Http\Resources\UserResource;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
+use App\Traits\ApiResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-
- 
 
 class AuthController extends Controller
 {
-     public function register(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users,email',
-            'phone'=>'required|integer|min:10|max:10|unique:users,phone',
-            'password' => 'required|string|min:8|confirmed'
+    use ApiResponse;
 
-        ]);
+    public function register(RegisterRequest $request)
+    {
         $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password)
-
+            'name'     => $request->name,
+            'phone'    => $request->phone,
+            'email'    => $request->email,
+            'password' => Hash::make($request->password),
+            'role'     => 'borrower',
         ]);
-     
-    }
 
+        $token = $user->createToken('auth_token')->plainTextToken;
 
-    public function login(Request $request)
-    {
-        $request->validate([
-            'phone' => 'required|integer|min:10|max:10',
-            'password' => 'required|string'
-        ]);
-        if (!Auth::attempt($request->only('phone', 'password')))
-        return response()->json(
-            [
-                'message' => 'invalid email or password'
-            ],
-            401
-        );
-       $user= User::where('email',$request->email)->FirstOrFail();
-       $token=$user->createToken('auth_Token')->plainTextToken;
-
-        return response()->json([
-            'message' => 'Login Successfully',
-            'User' => $user,
-            'Token'=>$token
+        return $this->success([
+            'token' => $token,
+            'user'  => new UserResource($user),
         ], 201);
-
     }
 
+    public function login(LoginRequest $request)
+    {
+        $user = User::where('phone', $request->phone)->first();
 
-    public function logout(Request $request) 
+        if (! $user || ! Hash::check($request->password, $user->password)) {
+            return $this->error('INVALID_CREDENTIALS', 'Invalid phone or password.', 401);
+        }
+
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        return $this->success([
+            'token' => $token,
+            'user'  => new UserResource($user),
+        ]);
+    }
+
+    public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
-         return response()->json([
-            'message' => 'Logout Successfully',
-           
-        ], 201);
 
-
+        return $this->success([
+            'message' => 'Logged out successfully.',
+        ]);
     }
+
+    
 }

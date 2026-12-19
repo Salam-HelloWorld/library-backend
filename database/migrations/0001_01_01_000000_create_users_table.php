@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('phone')->unique();
-            $table->string('email')->nullable()->unique();
+            $table->string('email')->unique();
             $table->string('password');
             $table->enum('role',['borrower','owner'])->default('borrower');
             $table->rememberToken();
