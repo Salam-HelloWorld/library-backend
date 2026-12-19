@@ -9,21 +9,22 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
+{public function show(Request $request)
 {
-     public function show(Request $request)
-    {
-        $user = $request->user();
-        $user->load('profile')->loadCount('orders');
+    $user = $request->user();
 
-        // عدّلي شرط الاستعارة حسب عمود الحالة الفعلي بجدول orders إذا كان موجود
-        $user->borrowed_books_count = 0;
-        $user->favorites_count = 0;
+    $user->load('profile')->loadCount([
+        'orders',
+        'favorites',
+        'borrowedBooks',
+    ]);
 
-        return response()->json([
-            'data' => new ProfileResource($user),
-            'message' => 'Profile retrieved successfully!',
-        ]);
-    }
+    return response()->json([
+        'data' => new ProfileResource($user),
+        'message' => 'Profile retrieved successfully!',
+    ]);
+}
+
 
     public function update(UpdateProfileRequeste $request)
 {

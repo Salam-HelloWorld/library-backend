@@ -27,11 +27,12 @@ class ProfileResource extends JsonResource
                 ? asset('storage/' . $this->profile->image)
                 : null,
         ],
-        'stats' => [
-            'orders_count' => (int) ($this->orders_count ?? 0),
-            'favorites_count' => (int) ($this->favorites_count ?? 0),
-            'borrowed_books_count' => (int) ($this->borrowed_books_count ?? 0),
+       'stats' => [
+    'orders_count' => (int) ($this->orders_count ?? 0),
+    'favorites_count' => (int) ($this->favorites_count ?? 0),
+    'borrowed_books_count' => (int) ($this->borrowed_books_count ?? 0),
         ],
+
     ];
 }
 
