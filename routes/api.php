@@ -17,7 +17,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/profile', [ProfileController::class, 'update']);
     Route::post('/profile', [ProfileController::class, 'update']); // اختياري ومفيد لرفع الصور (multipart/form-data)
     Route::post('/book',[BookController::class,'store']);
+    Route::put('/books/{id}', [BookController::class, 'update']);
     Route::get('/categories/{categoryId}/books', [BookController::class, 'availableByCategory']);
+    Route::get('/search', [BookController::class, 'search']);
+    Route::get('/books/{id}', [BookController::class, 'show']);
+
 
 });
 
