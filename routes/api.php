@@ -3,6 +3,8 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\OrderController;
+
 
 
 Route::prefix('v1')->group(function () {
@@ -12,5 +14,8 @@ Route::prefix('v1')->group(function () {
 
     Route::middleware('auth:sanctum')->group(function () {
         // باقي الروابط المحمية (Profile, Orders, إلخ) بتنحط هون
+         Route::prefix('orders')->group(function () {
+            Route::post('/', [OrderController::class, 'store']);
+        });
     });
 });
