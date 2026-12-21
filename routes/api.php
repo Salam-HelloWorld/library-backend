@@ -5,33 +5,41 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AuthController;
-
+use App\Http\Controllers\CategoryController;
 
 
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'show']);
-    Route::put('/profile', [ProfileController::class, 'update']);
-    Route::post('/profile', [ProfileController::class, 'update']); // اختياري ومفيد لرفع الصور (multipart/form-data)
-    Route::post('/book',[BookController::class,'store']);
-    Route::put('/books/{id}', [BookController::class, 'update']);
-    Route::get('/categories/{categoryId}/books', [BookController::class, 'availableByCategory']);
-    Route::get('/search', [BookController::class, 'search']);
-    Route::get('/books/{id}', [BookController::class, 'show']);
 
-
-});
 
 Route::prefix('v1')->group(function () {
     Route::post('auth/register', [AuthController::class, 'register']);
     Route::post('auth/login', [AuthController::class, 'login']);
     Route::post('auth/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 
+  
+        // راوتات محمية بـ Sanctum
     Route::middleware('auth:sanctum')->group(function () {
-        // باقي الروابط المحمية (Profile, Orders, إلخ) بتنحط هون
+        // البروفايل
+        Route::get('/profile', [ProfileController::class, 'show']);
+        Route::put('/profile', [ProfileController::class, 'update']);
+
+        // الكتب
+        Route::post('/books', [BookController::class, 'store']);
+        Route::put('/books/{id}', [BookController::class, 'update']);
+        Route::post('/books/{id}', [BookController::class, 'update']); // اختياري لرفع صورة غلاف عبر multipart/form-data
+        Route::get('/categories/{categoryId}/books', [BookController::class, 'availableByCategory']);
+        Route::get('/search', [BookController::class, 'search']);
+        Route::get('/books/{id}', [BookController::class, 'show']);
+
+        // التصنيفات
+        Route::get('/categories', [CategoryController::class, 'index']);
+        Route::post('/categories', [CategoryController::class, 'store']);
+        Route::put('/categories/{id}', [CategoryController::class, 'update']);
+        Route::delete('/categories/{id}', [CategoryController::class, 'destroy']);
     });
 });
+
 

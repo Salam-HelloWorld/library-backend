@@ -12,7 +12,9 @@ class StoreCategoryRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $user = $this->user();
+
+    return $user !== null && $user->role === 'owner';
     }
 
     /**
@@ -23,7 +25,7 @@ class StoreCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=>'required|string',
+            'name'=>'required|string|max:255|unique:categories,name',
             'description'=>'nullable|string'
         ];
     }

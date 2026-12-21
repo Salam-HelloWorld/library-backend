@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateCategoryRequest extends FormRequest
 {
@@ -12,7 +13,9 @@ class UpdateCategoryRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $user = $this->user();
+
+    return $user !== null && $user->role === 'owner';
     }
 
     /**
@@ -22,8 +25,18 @@ class UpdateCategoryRequest extends FormRequest
      */
     public function rules(): array
     {
+         $category = $this->route('category') ?? $this->route('id');
+        $categoryId = is_object($category) ? $category->id : $category;
+
         return [
-            //
+            'name' => [
+                'sometimes',
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('categories', 'name')->ignore($categoryId),
+            ],
+            'description' => ['nullable', 'string'],
         ];
     }
 }
