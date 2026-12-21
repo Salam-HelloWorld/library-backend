@@ -22,6 +22,7 @@ class OrderResource extends JsonResource
             'status'            => $this->status,
             'payment_status'    => $this->payment_status,
             'payment_method'    => $this->payment_method,
+            'transaction_number' => $this->transaction_number,
             'delivery_location' => $this->delivery_location,
             'notes'             => $this->notes,
             'total_price'       => (float) $totalPrice,

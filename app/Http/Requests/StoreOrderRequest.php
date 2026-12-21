@@ -16,6 +16,7 @@ class StoreOrderRequest extends FormRequest
         return [
             'delivery_location'   => ['required', 'string', 'max:255'],
             'payment_method'      => ['required', 'in:cash_on_delivery,shamcash'],
+            'transaction_number' => ['required_if:payment_method,shamcash', 'nullable', 'string', 'max:100'],
             'notes'               => ['nullable', 'string', 'max:1000'],
             'items'               => ['required', 'array', 'min:1'],
             //*بلارافيل معناها انو يمشي على عناصر المصفوفة 
