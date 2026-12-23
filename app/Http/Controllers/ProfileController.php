@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\UpdateProfileRequest;
 use App\Http\Requests\UpdateProfileRequeste;
 use App\Http\Resources\ProfileResource;
 use App\Traits\ApiResponse;
@@ -10,7 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
-{  use ApiResponse;
+{
+    use ApiResponse;
 
     public function show(Request $request)
     {
@@ -66,5 +66,4 @@ class ProfileController extends Controller
             'profile' => new ProfileResource($user),
         ]);
     }
-
 }

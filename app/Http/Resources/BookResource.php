@@ -4,7 +4,6 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
 
 class BookResource extends JsonResource
 {
@@ -27,7 +26,7 @@ class BookResource extends JsonResource
             'quantity'    => (int) $this->quantity,
             'price'       => (float) $this->price,
             'description' => $this->description,
-            'cover_url'   => $this->cover ? Storage::url($this->cover) : null,
+            'cover_url'   => $this->cover ? asset('storage/' . $this->cover) : null,
             'created_at'  => $this->created_at?->toDateTimeString(),
         ];
     }

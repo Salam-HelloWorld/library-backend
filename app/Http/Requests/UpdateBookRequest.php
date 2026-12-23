@@ -25,13 +25,13 @@ class UpdateBookRequest extends FormRequest
     public function rules(): array
     {
         return [
-              'category_id' => ['sometimes', 'integer', 'exists:categories,id'],
+            'category_id' => ['sometimes', 'integer', 'exists:categories,id'],
             'title'       => ['sometimes', 'string', 'max:255'],
             'author'      => ['sometimes', 'string', 'max:255'],
             'quantity'    => ['sometimes', 'integer', 'min:0'],
-            'price'       => ['sometimes', 'numeric', 'min:0'],
+            'price'       => ['sometimes', 'numeric', 'gt:0'],
             'description' => ['sometimes', 'nullable', 'string'],
             'cover'       => ['sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-        ];
+        ];   
     }
 }

@@ -4,15 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
-use App\Models\Category;
 use App\Http\Resources\CategoryResource;
+use App\Models\Category;
 use App\Traits\ApiResponse;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-
     use ApiResponse;
 
     public function index()
@@ -20,7 +17,7 @@ class CategoryController extends Controller
         $categories = Category::query()->orderBy('name')->get();
 
         return $this->success([
-            'categories' => $categories,
+            'categories' => CategoryResource::collection($categories),
         ]);
     }
 
@@ -30,7 +27,7 @@ class CategoryController extends Controller
 
         return $this->success([
             'message'  => 'Category created successfully',
-            'category' => $category,
+            'category' => new CategoryResource($category),
         ], 201);
     }
 
@@ -46,7 +43,7 @@ class CategoryController extends Controller
 
         return $this->success([
             'message'  => 'Category updated successfully',
-            'category' => $category,
+            'category' => new CategoryResource($category),
         ]);
     }
 
@@ -69,5 +66,3 @@ class CategoryController extends Controller
         ]);
     }
 }
-
-

@@ -15,6 +15,7 @@ class Order extends Model
         'payment_status',
         'delivery_location',
         'payment_method',
+        'transaction_number',
         'notes',
     ];
 
