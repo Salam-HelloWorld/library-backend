@@ -4,12 +4,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ForgotPasswordController;
 
 
 
 Route::prefix('v1')->group(function () {
     Route::post('auth/register', [AuthController::class, 'register']);
     Route::post('auth/login', [AuthController::class, 'login']);
+    Route::post('auth/forgot-password', [ForgotPasswordController::class, 'forgotPassword']);
+    Route::post('auth/verify-reset-code', [ForgotPasswordController::class, 'verifyResetCode']);
+    Route::post('auth/reset-password', [ForgotPasswordController::class, 'resetPassword']);
     Route::post('auth/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 
     Route::middleware('auth:sanctum')->group(function () {
