@@ -17,6 +17,7 @@ class Order extends Model
         'payment_method',
         'transaction_number',
         'notes',
+        'total_price',
     ];
 
     protected $table = 'orders';

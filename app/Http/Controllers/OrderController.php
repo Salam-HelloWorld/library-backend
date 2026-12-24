@@ -21,7 +21,7 @@ class OrderController extends Controller
     {
       
         $validated = $request->validated();
-
+        $totalPrice = 0;
 
         foreach ($validated['items'] as $item) {
             $book = Book::find($item['book_id']);
@@ -40,6 +40,7 @@ class OrderController extends Controller
                     409
                 );
             }
+            $totalPrice = $totalPrice + ($book->price * $quantity);
         }
 
        
@@ -50,8 +51,8 @@ class OrderController extends Controller
         }
 
         
-        $order = DB::transaction(function () use ($request, $validated, $notes) {
-
+       $order = DB::transaction(function () use ($request, $validated, $notes, $totalPrice) {
+            
             
             $order = Order::create([
                 'user_id'           => $request->user()->id,
@@ -61,6 +62,7 @@ class OrderController extends Controller
                 'transaction_number' => $validated['payment_method'] === 'shamcash' ? $validated['transaction_number'] : null,
                 'delivery_location' => $validated['delivery_location'],
                 'notes'             => $notes,
+                'total_price'       => $totalPrice,
             ]);
 
             // ضيف كل كتاب مطلوب كسطر جديد بجدول order_items
