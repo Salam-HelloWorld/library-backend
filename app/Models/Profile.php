@@ -6,9 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Profile extends Model
 {
-      protected $guarded=['id'];
-    protected $table='profiles';
-    public function user(){
+    protected $table = 'profiles';
+
+    protected $fillable = [
+        'user_id',
+        'address',
+        'date_of_birth',
+        'bio',
+        'image',
+    ];
+
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 }

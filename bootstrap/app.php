@@ -8,6 +8,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -67,6 +68,17 @@ return Application::configure(basePath: dirname(__DIR__))
                         'fields'  => null,
                     ],
                 ], 404);
+            }
+        });
+        $exceptions->render(function (AccessDeniedHttpException $e, Request $request) {
+            if ($request->is('api/*')) {
+                return response()->json([
+                    'error' => [
+                        'code'    => 'FORBIDDEN',
+                        'message' => 'You are not authorized to perform this action.',
+                        'fields'  => null,
+                    ],
+                ], 403);
             }
         });
     })->create();
