@@ -30,6 +30,10 @@ class CategorySeeder extends Seeder
                 'name'        => 'Science',
                 'description' => 'Simplified science books about space, physics, and modern discoveries.',
             ],
+            [
+                'name'        =>'Religious',
+                'description' =>'It encompasses works that take doctrine, rituals, spiritual struggle, or religious history as a central focus or primary backdrop for the development of characters and events.'
+            ],
         ];
 
         foreach ($categories as $category) {
