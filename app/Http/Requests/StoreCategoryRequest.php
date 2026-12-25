@@ -14,7 +14,7 @@ class StoreCategoryRequest extends FormRequest
     {
         $user = $this->user();
 
-    return $user !== null && $user->role === 'owner';
+        return $user !== null && $user->role === 'owner';
     }
 
     /**
@@ -25,8 +25,10 @@ class StoreCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=>'required|string|max:255|unique:categories,name',
-            'description'=>'nullable|string'
+            'name'           => 'required|string|max:255|unique:categories,name',
+            'name_ar'        => 'nullable|string|max:255',
+            'description'    => 'nullable|string',
+            'description_ar' => 'nullable|string',
         ];
     }
 }

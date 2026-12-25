@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
         BorrowerSeeder::class,
          CategorySeeder::class,
         BookSeeder::class,
+        OrderSeeder::class,
        
     ]);
 }

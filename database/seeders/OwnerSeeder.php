@@ -10,13 +10,13 @@ class OwnerSeeder extends Seeder
 {
     public function run(): void
     {
-        User::firstOrCreate(
-            ['phone' => '0900000000'], // رقم صاحب المكتبة
+        User::updateOrCreate(
+            ['phone' => '0900000000'],
             [
-                'name' => 'Library Owner',
+                'name'     => 'Saeed Ali',
+                'email'    => 'owner@library.com',
                 'password' => Hash::make('password123'),
-                 'email'    => 'owner@library.com',
-                'role' => 'owner',
+                'role'     => 'owner',
             ]
         );
     }

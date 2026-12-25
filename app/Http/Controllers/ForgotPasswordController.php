@@ -38,8 +38,21 @@ class ForgotPasswordController extends Controller
             ]
         );
 
-        Mail::to($user->email)->send(new PasswordResetCodeMail($code));
+        try {
+            Mail::to($user->email)->send(new PasswordResetCodeMail($code));
+        } catch (\Throwable $e) {
+            // حذف الرمز لأن الإيميل ما وصل للمستخدم
+            DB::table('password_reset_tokens')->where('phone', $user->phone)->delete();
 
+            // تسجيل الخطأ الحقيقي بملف storage/logs/laravel.log للمراجعة لاحقاً
+            report($e);
+
+            return $this->error(
+                'MAIL_SEND_FAILED',
+                'Could not send the reset code. Please try again later.',
+                503
+            );
+        }
         return $this->success([
             'message'              => 'Reset code sent to your email.',
             'masked_email'         => $this->maskEmail($user->email),

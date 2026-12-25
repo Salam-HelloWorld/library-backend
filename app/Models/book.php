@@ -9,15 +9,18 @@ class Book extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'category_id',
-        'title',
-        'author',
-        'quantity',
-        'price',
-        'description',
-        'cover',
-    ];
+   protected $fillable = [
+    'category_id',
+    'title',
+    'title_ar',
+    'author',
+    'author_ar',
+    'quantity',
+    'price',
+    'description',
+    'description_ar',
+    'cover',
+];
 
     protected $table = 'books';
 
