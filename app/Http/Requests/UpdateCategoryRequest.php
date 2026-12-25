@@ -15,7 +15,7 @@ class UpdateCategoryRequest extends FormRequest
     {
         $user = $this->user();
 
-    return $user !== null && $user->role === 'owner';
+        return $user !== null && $user->role === 'owner';
     }
 
     /**
@@ -25,7 +25,7 @@ class UpdateCategoryRequest extends FormRequest
      */
     public function rules(): array
     {
-         $category = $this->route('category') ?? $this->route('id');
+        $category = $this->route('category') ?? $this->route('id');
         $categoryId = is_object($category) ? $category->id : $category;
 
         return [
@@ -37,6 +37,8 @@ class UpdateCategoryRequest extends FormRequest
                 Rule::unique('categories', 'name')->ignore($categoryId),
             ],
             'description' => ['nullable', 'string'],
+            'name_ar'        => ['sometimes', 'nullable', 'string', 'max:255'],
+            'description_ar' => ['sometimes', 'nullable', 'string'],
         ];
     }
 }

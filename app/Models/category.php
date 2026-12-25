@@ -8,10 +8,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Category extends Model
 {
     protected $fillable = [
-        'name',
-        'description',
-    ];
-
+    'name',
+    'name_ar',
+    'description',
+    'description_ar',
+];
     public function books(): HasMany
     {
         return $this->hasMany(Book::class);

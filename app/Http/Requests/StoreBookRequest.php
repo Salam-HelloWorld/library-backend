@@ -12,7 +12,7 @@ class StoreBookRequest extends FormRequest
      */
     public function authorize(): bool
     {
-         return $this->user()?->role === 'owner';
+        return $this->user()?->role === 'owner';
     }
 
     /**
@@ -23,14 +23,16 @@ class StoreBookRequest extends FormRequest
     public function rules(): array
     {
         return [
-         'category_id' => 'required|integer|exists:categories,id',
-        'title'       => 'required|string|max:255',
-        'author'      => 'required|string|max:255',
-        'quantity'    => 'required|integer|min:0',
-        'price'       => 'required|numeric|gt:0', //هي لحتى ما يحطلي او يقبل ارقام سالبة 
-        'description' => 'nullable|string',
-        'cover'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            ];
-
+            'category_id'    => 'required|integer|exists:categories,id',
+            'title'          => 'required|string|max:255',
+            'title_ar'       => 'nullable|string|max:255',
+            'author'         => 'required|string|max:255',
+            'author_ar'      => 'nullable|string|max:255',
+            'quantity'       => 'required|integer|min:0',
+            'price'          => 'required|numeric|gt:0',
+            'description'    => 'nullable|string',
+            'description_ar' => 'nullable|string',
+            'cover'          => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ];
     }
 }
