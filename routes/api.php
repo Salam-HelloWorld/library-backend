@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
@@ -47,7 +48,11 @@ Route::prefix('v1')->group(function () {
                 Route::patch('/{id}/status', [OrderController::class, 'updateStatus']);
                 Route::patch('/{id}/payment-status', [OrderController::class, 'updatePaymentStatus']);
             });
+        
         });
+        //المفضلة
+            Route::get('/favorites', [FavoriteController::class, 'index']);
+            Route::post('/favorites/{book}/toggle', [FavoriteController::class, 'toggle']);  //هون رح ياخد اي دي الكتاب 
 
         // إدارة الكتب والتصنيفات (صاحب المكتبة Owner فقط)
         Route::middleware('owner')->group(function () {

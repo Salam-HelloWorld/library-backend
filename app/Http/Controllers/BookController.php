@@ -34,7 +34,6 @@ class BookController extends Controller
         if ($request->hasFile('cover')) {
             $data['cover'] = $request->file('cover')->store('books', 'public');
         }
-
         $book = Book::create($data);
         $book->load('category');
 

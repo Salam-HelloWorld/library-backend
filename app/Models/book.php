@@ -30,4 +30,8 @@ class Book extends Model
     {
         return $this->hasMany(OrderItem::class);
     }
+    public function favoritedBy()
+    {
+        return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+    }
 }
