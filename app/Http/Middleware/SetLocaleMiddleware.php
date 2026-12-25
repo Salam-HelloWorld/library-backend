@@ -8,13 +8,20 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SetLocaleMiddleware
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
     public function handle(Request $request, Closure $next): Response
     {
+        $header = $request->header('Accept-Language');
+        $locale = 'en';
+
+        if (!empty($header)) {
+            $lang = strtolower(substr(trim($header), 0, 2));
+            if ($lang === 'ar') {
+                $locale = 'ar';
+            }
+        }
+
+        app()->setLocale($locale);
+
         return $next($request);
     }
 }
