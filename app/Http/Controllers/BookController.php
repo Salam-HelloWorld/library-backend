@@ -101,26 +101,32 @@ class BookController extends Controller
         }
 
         $query = Book::with('category');
-if ($type === 'book') {
+
+        if ($type === 'book') {
             $query->where(function ($q) use ($keyword) {
                 $q->where('title', 'LIKE', "%{$keyword}%")
-                  ->orWhere('title_ar', 'LIKE', "%{$keyword}%");
+                    ->orWhere('title_ar', 'LIKE', "%{$keyword}%")
+                    ->orWhere('author', 'LIKE', "%{$keyword}%")
+                    ->orWhere('author_ar', 'LIKE', "%{$keyword}%");
             });
         } elseif ($type === 'category') {
             $query->whereHas('category', function ($q) use ($keyword) {
                 $q->where('name', 'LIKE', "%{$keyword}%")
-                  ->orWhere('name_ar', 'LIKE', "%{$keyword}%");
+                    ->orWhere('name_ar', 'LIKE', "%{$keyword}%");
             });
         } else {
             $query->where(function ($q) use ($keyword) {
                 $q->where('title', 'LIKE', "%{$keyword}%")
-                  ->orWhere('title_ar', 'LIKE', "%{$keyword}%")
-                  ->orWhereHas('category', function ($catQuery) use ($keyword) {
-                      $catQuery->where('name', 'LIKE', "%{$keyword}%")
-                               ->orWhere('name_ar', 'LIKE', "%{$keyword}%");
-                  });
+                    ->orWhere('title_ar', 'LIKE', "%{$keyword}%")
+                    ->orWhere('author', 'LIKE', "%{$keyword}%")
+                    ->orWhere('author_ar', 'LIKE', "%{$keyword}%")
+                    ->orWhereHas('category', function ($catQuery) use ($keyword) {
+                        $catQuery->where('name', 'LIKE', "%{$keyword}%")
+                            ->orWhere('name_ar', 'LIKE', "%{$keyword}%");
+                    });
             });
         }
+
         $books = $query->get();
 
         return $this->success(BookResource::collection($books));

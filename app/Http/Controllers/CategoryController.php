@@ -14,7 +14,9 @@ class CategoryController extends Controller
 
     public function index()
     {
-        $categories = Category::query()->orderBy('name')->get();
+        $categories = Category::query()
+            ->orderBy('name')
+            ->get();
 
         return $this->success([
             'categories' => CategoryResource::collection($categories),

@@ -46,10 +46,10 @@ class CategorySeeder extends Seeder
                 'description'    => 'Books covering faith, worship, prophetic biography, and Islamic history.',
                 'description_ar' => 'كتب تتناول العقيدة والعبادات والسيرة النبوية والتاريخ الإسلامي.',
             ],
-            [
+           /* [
                 'name'        =>'Religious',
                 'description' =>'It encompasses works that take doctrine, rituals, spiritual struggle, or religious history as a central focus or primary backdrop for the development of characters and events.'
-            ],
+            ],*/
         ];
 
         foreach ($categories as $category) {
