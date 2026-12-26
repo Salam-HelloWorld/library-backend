@@ -23,48 +23,47 @@ class CategoryController extends Controller
         ]);
     }
 
-    public function store(StoreCategoryRequest $request)
-    {
-        $category = Category::create($request->validated());
+   public function store(StoreCategoryRequest $request)
+{
+    $data = $request->validated();
 
-        return $this->success([
-            'message'  => 'Category created successfully',
-            'category' => new CategoryResource($category),
-        ], 201);
+    // اختياري: تعبئة احتياطية إذا كان الاسم العربي غير مرسل
+    $data['name_ar']        = $data['name_ar'] ?? $data['name'];
+    $data['description_ar'] = $data['description_ar'] ?? ($data['description'] ?? null);
+
+    $category = Category::create($data);
+
+    return $this->success([
+        'message'  => 'Category created successfully',
+        'category' => new CategoryResource($category),
+    ], 201);
+}
+
+public function update(UpdateCategoryRequest $request, $id)
+{
+    $category = Category::find($id);
+
+    if (! $category) {
+        return $this->error('CATEGORY_NOT_FOUND', 'Category not found.', 404);
     }
 
-    public function update(UpdateCategoryRequest $request, $id)
-    {
-        $category = Category::find($id);
+    $data = $request->validated();
 
-        if (! $category) {
-            return $this->error('CATEGORY_NOT_FOUND', 'Category not found.', 404);
-        }
-
-        $category->update($request->validated());
-
-        return $this->success([
-            'message'  => 'Category updated successfully',
-            'category' => new CategoryResource($category),
-        ]);
+    // اختياري: إذا عدّلت الاسم الإنكليزي ولم ترسل العربي، حافظ على القديم أو استعمل fallback
+    if (array_key_exists('name', $data) && ! array_key_exists('name_ar', $data)) {
+        $data['name_ar'] = $category->name_ar ?? $data['name'];
     }
 
-    public function destroy($id)
-    {
-        $category = Category::find($id);
-
-        if (! $category) {
-            return $this->error('CATEGORY_NOT_FOUND', 'Category not found.', 404);
-        }
-
-        if (method_exists($category, 'books') && $category->books()->exists()) {
-            return $this->error('CATEGORY_IN_USE', 'Cannot delete category with existing books.', 409);
-        }
-
-        $category->delete();
-
-        return $this->success([
-            'message' => 'Category deleted successfully',
-        ]);
+    if (array_key_exists('description', $data) && ! array_key_exists('description_ar', $data)) {
+        $data['description_ar'] = $category->description_ar ?? $data['description'];
     }
+
+    $category->update($data);
+
+    return $this->success([
+        'message'  => 'Category updated successfully',
+        'category' => new CategoryResource($category),
+    ]);
+}
+
 }

@@ -11,6 +11,7 @@ use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class BookController extends Controller
 {
@@ -27,47 +28,72 @@ class BookController extends Controller
     }
 
     // طلب 3 إجباري
-    public function store(StoreBookRequest $request): JsonResponse
-    {
-        $data = $request->validated();
+  
 
+public function store(StoreBookRequest $request): JsonResponse
+{
+    $data = $request->validated();
+
+    $book = DB::transaction(function () use ($request, $data) {
         if ($request->hasFile('cover')) {
             $data['cover'] = $request->file('cover')->store('books', 'public');
         }
+
+        // ضمان وجود قيمة احتياطية إذا كان أحد الحقول اختيارياً في الـ Request
+        $data['title_ar']       = $data['title_ar'] ?? $data['title'];
+        $data['author_ar']      = $data['author_ar'] ?? $data['author'];
+        $data['description_ar'] = $data['description_ar'] ?? ($data['description'] ?? null);
+
         $book = Book::create($data);
         $book->load('category');
 
-        return $this->success([
-            'message' => 'Book created successfully',
-            'book' => new BookResource($book),
-        ], 201);
+        return $book;
+    });
+
+    return $this->success([
+        'message' => 'Book created successfully',
+        'book' => new BookResource($book),
+    ], 201);
+}
+
+   public function update(UpdateBookRequest $request, $id): JsonResponse
+{
+    $book = Book::find($id);
+
+    if (! $book) {
+        return $this->error('BOOK_NOT_FOUND', 'Book not found.', 404);
     }
 
-    public function update(UpdateBookRequest $request, $id): JsonResponse
-    {
-        $book = Book::find($id);
+    $data = $request->validated();
 
-        if (! $book) {
-            return $this->error('BOOK_NOT_FOUND', 'Book not found.', 404);
+    if ($request->hasFile('cover')) {
+        if ($book->cover) {
+            Storage::disk('public')->delete($book->cover);
         }
-
-        $data = $request->validated();
-
-        if ($request->hasFile('cover')) {
-            if ($book->cover) {
-                Storage::disk('public')->delete($book->cover);
-            }
-            $data['cover'] = $request->file('cover')->store('books', 'public');
-        }
-
-        $book->update($data);
-        $book->load('category');
-
-        return $this->success([
-            'message' => 'Book updated successfully',
-            'book' => new BookResource($book),
-        ]);
+        $data['cover'] = $request->file('cover')->store('books', 'public');
     }
+
+    // اختياري: إذا لم يُرسل حقل عربي في التعديل، حافظ على القديم أو استعمل الإنكليزي كـ fallback
+    if (array_key_exists('title', $data) && ! array_key_exists('title_ar', $data)) {
+        $data['title_ar'] = $book->title_ar ?? $data['title'];
+    }
+
+    if (array_key_exists('author', $data) && ! array_key_exists('author_ar', $data)) {
+        $data['author_ar'] = $book->author_ar ?? $data['author'];
+    }
+
+    if (array_key_exists('description', $data) && ! array_key_exists('description_ar', $data)) {
+        $data['description_ar'] = $book->description_ar ?? $data['description'];
+    }
+
+    $book->update($data);
+    $book->load('category');
+
+    return $this->success([
+        'message' => 'Book updated successfully',
+        'book' => new BookResource($book),
+    ]);
+}
 
     // طلب 4 إجباري
     public function availableByCategory($categoryId)
