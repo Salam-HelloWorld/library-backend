@@ -3,16 +3,16 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DashboardController;
 
 Route::prefix('v1')->group(function () {
 
-    // مسارات المصادقة العامة (Auth & Forgot Password)
+    // 1. المصادقة العامة 
     Route::prefix('auth')->group(function () {
         Route::post('/register', [AuthController::class, 'register']);
         Route::post('/login', [AuthController::class, 'login']);
@@ -21,7 +21,14 @@ Route::prefix('v1')->group(function () {
         Route::post('/reset-password', [ForgotPasswordController::class, 'resetPassword']);
     });
 
-    // المسارات المحمية بـ Sanctum
+    // 2. التصفح والبحث العام 
+    Route::get('/categories', [CategoryController::class, 'index']);
+    Route::get('/categories/{categoryId}/books', [BookController::class, 'availableByCategory']);
+    Route::get('/search', [BookController::class, 'search']);
+    Route::get('/books', [BookController::class, 'index']);
+    Route::get('/books/{id}', [BookController::class, 'show']);
+
+    // 3. المسارات المحمية بـ Sanctum (تحتاج تسجيل دخول)
     Route::middleware('auth:sanctum')->group(function () {
 
         // تسجيل الخروج
@@ -32,13 +39,11 @@ Route::prefix('v1')->group(function () {
         Route::put('/profile', [ProfileController::class, 'update']);
         Route::post('/profile', [ProfileController::class, 'update']);
 
-        // التصنيفات والكتب (تصفح وبحث وعرض)
-        Route::get('/categories', [CategoryController::class, 'index']);
-        Route::get('/categories/{categoryId}/books', [BookController::class, 'availableByCategory']);
-        Route::get('/search', [BookController::class, 'search']);
-        Route::get('/books/{id}', [BookController::class, 'show']);
+        // المفضلة (تحتاج حساب ليُحفظ للمستخدم)
+        Route::get('/favorites', [FavoriteController::class, 'index']);
+        Route::post('/favorites/{book}/toggle', [FavoriteController::class, 'toggle']);
 
-        // الطلبيات (Orders)
+        // الطلبيات / الاستعارة (Orders)
         Route::prefix('orders')->group(function () {
             Route::post('/', [OrderController::class, 'store']);
             Route::get('/', [OrderController::class, 'index']);
@@ -49,16 +54,12 @@ Route::prefix('v1')->group(function () {
                 Route::patch('/{id}/status', [OrderController::class, 'updateStatus']);
                 Route::patch('/{id}/payment-status', [OrderController::class, 'updatePaymentStatus']);
             });
-        
         });
-        //المفضلة
-            Route::get('/favorites', [FavoriteController::class, 'index']);
-            Route::post('/favorites/{book}/toggle', [FavoriteController::class, 'toggle']);  //هون رح ياخد اي دي الكتاب 
 
         // إدارة الكتب والتصنيفات (صاحب المكتبة Owner فقط)
         Route::middleware('owner')->group(function () {
             Route::get('/dashboard', [DashboardController::class, 'index']);
-            Route::get('/books', [BookController::class, 'index']);
+
             Route::post('/books', [BookController::class, 'store']);
             Route::put('/books/{id}', [BookController::class, 'update']);
             Route::post('/books/{id}', [BookController::class, 'update']);
