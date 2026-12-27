@@ -14,6 +14,24 @@ class ProfileResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $image = $this->profile?->image;
+        $imageUrl = null;
+
+        if (!empty($image)) {
+            $cleanPath = ltrim($image, '/');
+
+            if (str_starts_with($cleanPath, 'http://') || str_starts_with($cleanPath, 'https://')) {
+                $imageUrl = $cleanPath;
+            } elseif (str_starts_with($cleanPath, 'images/')) {
+                // صور السيدر الثابتة في public/images/profiles/
+                $imageUrl = asset($cleanPath);
+            } else {
+                // صور مرفوعة من المستخدم في storage/app/public/
+                $cleanPath = preg_replace('#^(storage/|public/)#', '', $cleanPath);
+                $imageUrl = asset('storage/' . $cleanPath);
+            }
+        }
+
         return [
             'id'    => $this->id,
             'name'  => $this->name,
@@ -24,9 +42,7 @@ class ProfileResource extends JsonResource
                 'address'       => $this->profile?->address,
                 'date_of_birth' => $this->profile?->date_of_birth,
                 'bio'           => $this->profile?->bio,
-                'image'         => $this->profile?->image
-                    ? asset('storage/' . $this->profile->image)
-                    : null,
+                'image'         => $imageUrl,
             ],
             'stats' => [
                 'orders_count'         => (int) ($this->orders_count ?? 0),
