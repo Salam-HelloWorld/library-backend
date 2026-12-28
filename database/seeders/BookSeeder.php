@@ -5,13 +5,12 @@ namespace Database\Seeders;
 use App\Models\Book;
 use App\Models\Category;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;
 
 class BookSeeder extends Seeder
 {
     public function run(): void
-
     {
-
         $novels = Category::where('name', 'Novels')->first();
         $programming = Category::where('name', 'Programming')->first();
         $selfDev = Category::where('name', 'Self Development')->first();
@@ -20,8 +19,6 @@ class BookSeeder extends Seeder
         $religious = Category::where('name', 'Religious')->first();
 
         $books = [
-            // --- Novels (7 books) ---
-
 
             // --- Novels (8 books) ---
             [
@@ -34,6 +31,19 @@ class BookSeeder extends Seeder
                 'description_ar' => 'رواية خيالية تدور أحداثها في أرض يتعامل أهلها بوحدات الذكاء بدلاً من المال.',
                 'quantity'       => 7,
                 'price'          => 8.00,
+                'cover'          => 'books/1.png',
+            ],
+            [
+                'category_id'    => $novels->id,
+                'title'          => 'Rules of Jartin',
+                'title_ar'       => 'قواعد جارتين',
+                'author'         => 'Amr Abdel Hamid',
+                'author_ar'      => 'عمرو عبد الحميد',
+                'description'    => 'A sequel to Land of Zikola continuing the journey of Khalid in a realm governed by strict social rules.',
+                'description_ar' => 'امتداد لعالم أرض زيكولا يتابع رحلة خالد في مجتمع تحكمه قواعد وأعراف صارمة.',
+                'quantity'       => 5,
+                'price'          => 9.00,
+                'cover'          => 'books/2.webp',
             ],
             [
                 'category_id'    => $novels->id,
@@ -56,6 +66,7 @@ class BookSeeder extends Seeder
                 'description_ar' => 'رواية نفسية وفلسفية اجتماعية عميقة تتناول الصراع الداخلي بعد ارتكاب الجريمة.',
                 'quantity'       => 6,
                 'price'          => 5.00,
+                'cover'          => 'books/3.jpg',
             ],
             [
                 'category_id'    => $novels->id,
@@ -78,6 +89,19 @@ class BookSeeder extends Seeder
                 'description_ar' => 'عمل أدبي ملحمي يوثّق سقوط الأندلس من خلال سيرة عائلة غرناطية.',
                 'quantity'       => 4,
                 'price'          => 12.00,
+                'cover'          => 'books/5.jpg',
+            ],
+            [
+                'category_id'    => $novels->id,
+                'title'          => 'Palestine: The Lover and the Beloved',
+                'title_ar'       => 'فلسطين العاشقة والمعشوق',
+                'author'         => 'Abdullah Ghalib Al-Barghouti',
+                'author_ar'      => 'عبد الله غالب البرغوثي',
+                'description'    => 'A prison memoir and literary narrative reflecting on resilience, identity, and devotion to Palestine.',
+                'description_ar' => 'سرد أدبي وتوثيقي من وحي تجربة الأسر يتناول الصمود والهوية والارتباط بفلسطين.',
+                'quantity'       => 5,
+                'price'          => 10.50,
+                'cover'          => 'books/6.jpg',
             ],
             [
                 'category_id'    => $novels->id,
@@ -100,6 +124,7 @@ class BookSeeder extends Seeder
                 'description_ar' => 'قصة حب تنبت في قلب الحرب، تتداخل فيها الرسائل والحوارات مع أسئلة الوجود والسياسة والموت.',
                 'quantity'       => 5,
                 'price'          => 14.00,
+                'cover'          => 'books/7.webp',
             ],
             [
                 'category_id'    => $novels->id,
@@ -111,6 +136,7 @@ class BookSeeder extends Seeder
                 'description_ar' => 'عمل أدبي يستحضر ذكريات وتأملات كُتبت في الذاكرة دون حبر أو ورق.',
                 'quantity'       => 4,
                 'price'          => 11.50,
+
             ],
 
 
@@ -125,50 +151,55 @@ class BookSeeder extends Seeder
                 'description_ar' => 'دليل عملي لكتابة شيفرة برمجية نظيفة وقابلة للقراءة والصيانة.',
                 'quantity'       => 5,
                 'price'          => 15.00,
+                'cover'          => 'books/9.jpg',
             ],
             [
                 'category_id'    => $programming->id,
-                'title'          => 'Laravel: Up & Running',
-                'title_ar'       => 'لارافيل: الانطلاق والعمل',
-                'author'         => 'Matt Stauffer',
-                'author_ar'      => 'مات ستوفر',
-                'description'    => 'A comprehensive reference for building web applications and APIs with Laravel.',
-                'description_ar' => 'مرجع شامل لبناء تطبيقات الويب وواجهات البرمجة باستخدام إطار عمل لارافيل.',
-                'quantity'       => 3,
-                'price'          => 14.00,
-            ],
-            [
-                'category_id'    => $programming->id,
-                'title'          => 'Grokking Algorithms',
-                'title_ar'       => 'فهم الخوارزميات',
-                'author'         => 'Aditya Bhargava',
-                'author_ar'      => 'أديتيا بهارغافا',
-                'description'    => 'An illustrated and easy-to-follow guide to essential algorithms and data structures.',
-                'description_ar' => 'دليل مصوّر ومبسّط لفهم الخوارزميات الأساسية وهياكل البيانات.',
-                'quantity'       => 0,
-                'price'          => 13.00,
-            ],
-            [
-                'category_id'    => $programming->id,
-                'title'          => 'Design Patterns',
-                'title_ar'       => 'أنماط التصميم البرمجي',
-                'author'         => 'Erich Gamma',
-                'author_ar'      => 'إريك غاما',
-                'description'    => 'Standard engineering solutions to recurring problems in object-oriented software design.',
-                'description_ar' => 'حلول هندسية قياسية للمشكلات المتكررة في تصميم البرمجيات كائنية التوجه.',
+                'title'          => 'Web Application Development Using Laravel & Vue.js',
+                'title_ar'       => 'تطوير تطبيقات الويب باستخدام Laravel & Vue.js',
+                'author'         => 'Ibrahim Hamza Al-Madani',
+                'author_ar'      => 'إبراهيم حمزة المدني',
+                'description'    => 'A practical guide to building full-stack web applications with Laravel backends and Vue.js interfaces.',
+                'description_ar' => 'دليل عملي لبناء تطبيقات ويب متكاملة بالاعتماد على Laravel في الواجهة الخلفية وVue.js في الواجهة الأمامية.',
                 'quantity'       => 4,
-                'price'          => 16.50,
+                'price'          => 14.00,
+                'cover'          => 'books/10.jpg',
             ],
             [
                 'category_id'    => $programming->id,
-                'title'          => 'Refactoring',
-                'title_ar'       => 'إعادة هيكلة الكود',
-                'author'         => 'Martin Fowler',
-                'author_ar'      => 'مارتن فاولر',
-                'description'    => 'It explains, in practical terms, how to improve the structure of existing code and reorganize it without changing its behavior.',
-                'description_ar' => 'يشرح بطريقة عملية كيفية تحسين بنية الكود الموجود وإعادة تنظيمه دون تغيير سلوكه.',
+                'title'          => 'Machine Learning and Data Science',
+                'title_ar'       => 'تعلم الآلة وعلم البيانات',
+                'author'         => 'Milad Wazzan',
+                'author_ar'      => 'ميلاد وزان',
+                'description'    => 'An introduction to data analysis, statistical modeling, and machine learning workflows.',
+                'description_ar' => 'مدخل إلى تحليل البيانات والنمذجة الإحصائية وسير عمل خوارزميات تعلم الآلة.',
+                'quantity'       => 4,
+                'price'          => 13.50,
+                'cover'          => 'books/11.jpg',
+            ],
+            [
+                'category_id'    => $programming->id,
+                'title'          => 'Introduction to the Science of Software Design',
+                'title_ar'       => 'مدخل إلى علم تصميم البرمجيات',
+                'author'         => 'Max Kanat-Alexander',
+                'author_ar'      => 'ماكس كانات ألكسندر',
+                'description'    => 'Core principles of modularity, coupling, cohesion, and maintainable software architecture.',
+                'description_ar' => 'مبادئ أساسية في النمطية وتقليل الاعتمادية وبناء معمارية برمجية قابلة للتطوير.',
                 'quantity'       => 3,
-                'price'          => 10.80,
+                'price'          => 12.00,
+                'cover'          => 'books/12.jpg',
+            ],
+            [
+                'category_id'    => $programming->id,
+                'title'          => 'Advanced Programming with Java Lab Manual',
+                'title_ar'       => 'دليل مخبر البرمجة المتقدمة بلغة جافا',
+                'author'         => 'Ziad Alqadi',
+                'author_ar'      => 'زياد القاضي',
+                'description'    => 'Hands-on laboratory exercises covering object-oriented programming, collections, and GUI applications in Java.',
+                'description_ar' => 'تمارين مخبرية تطبيقية تغطي البرمجة كائنية التوجه وهياكل البيانات والواجهات الرسومية في جافا.',
+                'quantity'       => 6,
+                'price'          => 9.50,
+                'cover'          => 'books/13.jpg',
             ],
 
             // --- Self Development (6 books) ---
@@ -182,6 +213,7 @@ class BookSeeder extends Seeder
                 'description_ar' => 'أفكار أساسية حول الثقافة المالية والاستثمار وإدارة المال بذكاء.',
                 'quantity'       => 8,
                 'price'          => 9.00,
+
             ],
             [
                 'category_id'    => $selfDev->id,
@@ -193,6 +225,7 @@ class BookSeeder extends Seeder
                 'description_ar' => 'طريقة عملية ومجرّبة لبناء العادات الجيدة والتخلص من العادات السيئة.',
                 'quantity'       => 10,
                 'price'          => 9.50,
+                'cover'          => 'books/15.jpg',
             ],
             [
                 'category_id'    => $selfDev->id,
@@ -204,6 +237,19 @@ class BookSeeder extends Seeder
                 'description_ar' => 'منهج قائم على المبادئ لقيادة الذات وتحقيق الفعالية الشخصية والمهنية.',
                 'quantity'       => 4,
                 'price'          => 9.00,
+                'cover'          => 'books/16.jpg',
+            ],
+            [
+                'category_id'    => $selfDev->id,
+                'title'          => 'Deep Work',
+                'title_ar'       => 'عمل عميق',
+                'author'         => 'Cal Newport',
+                'author_ar'      => 'كال نيوبورت',
+                'description'    => 'Rules for focused success in a distracted world.',
+                'description_ar' => 'قواعد للتركيز والإنجاز العميق في عالم مليء بالمشتتات.',
+                'quantity'       => 5,
+                'price'          => 11.00,
+                'cover'          => 'books/17.jpg',
             ],
             [
                 'category_id'    => $selfDev->id,
@@ -226,6 +272,7 @@ class BookSeeder extends Seeder
                 'description_ar' => 'مجموعة مقالات حول تطوير الذات وأنماط التفكير والسلوك الإنساني.',
                 'quantity'       => 6,
                 'price'          => 8.50,
+                'cover'          => 'books/18.jpg',
             ],
             [
                 'category_id'    => $selfDev->id,
@@ -237,6 +284,7 @@ class BookSeeder extends Seeder
                 'description_ar' => 'مقاربة واقعية لعيش حياة متوازنة عبر التركيز على الأولويات الحقيقية وتقبّل حدود الإنسان.',
                 'quantity'       => 7,
                 'price'          => 10.00,
+
             ],
 
 
@@ -251,6 +299,7 @@ class BookSeeder extends Seeder
                 'description_ar' => 'عمل تأسيسي في علم الاجتماع والتاريخ وفلسفة العمران البشري.',
                 'quantity'       => 5,
                 'price'          => 14.00,
+                'cover'          => 'books/20.jpg',
             ],
             [
                 'category_id'    => $history->id,
@@ -262,39 +311,31 @@ class BookSeeder extends Seeder
                 'description_ar' => 'توثيق تاريخي وجغرافي لرحلات ابن بطوطة عبر بلدان العالم القديم.',
                 'quantity'       => 3,
                 'price'          => 12.50,
+                'cover'          => 'books/21.jpg',
             ],
             [
                 'category_id'    => $history->id,
-                'title'          => 'Sapiens',
-                'title_ar'       => 'العاقل: تاريخ مختصر للنوع البشري',
-                'author'         => 'Yuval Noah Harari',
-                'author_ar'      => 'يوفال نوح هراري',
-                'description'    => 'A brief history of humankind from the Stone Age to the modern era.',
-                'description_ar' => 'تاريخ موجز للبشرية منذ العصر الحجري وحتى العصر الحديث.',
+                'title'          => 'Biography of Ibn Hisham',
+                'title_ar'       => 'سيرة ابن هشام',
+                'author'         => 'Muhammad ibn Ishaq',
+                'author_ar'      => 'محمد بن إسحاق',
+                'description'    => 'One of the earliest and most influential biographies of Prophet Muhammad, edited by Ibn Hisham.',
+                'description_ar' => 'من أقدم وأشهر كتب السيرة النبوية المعتمدة على رواية ابن إسحاق وتهذيب ابن هشام.',
                 'quantity'       => 4,
-                'price'          => 13.50,
-            ],
-            [
-                'category_id'    => $history->id,
-                'title'          => 'The Art of War',
-                'title_ar'       => 'فن الحرب',
-                'author'         => 'Sun Tzu',
-                'author_ar'      => 'سون تزو',
-                'description'    => 'A classic treatise on strategy, planning, and leadership.',
-                'description_ar' => 'أطروحة كلاسيكية في الاستراتيجية والتخطيط والقيادة.',
-                'quantity'       => 7,
-                'price'          => 6.00,
+                'price'          => 13.00,
+                'cover'          => 'books/22.jpg',
             ],
             [
                 'category_id'    => $history->id,
                 'title'          => 'The Beginning and the End',
                 'title_ar'       => 'البداية والنهاية',
-                'author'         => 'Ibn Katheer',
+                'author'         => 'Ibn Kathir',
                 'author_ar'      => 'ابن كثير',
                 'description'    => 'A major historical encyclopedia that combines religious history, the biographies of the prophets, and political events up to the author’s own era.',
                 'description_ar' => 'موسوعة تاريخية كبرى تجمع بين قصص الأنبياء والتاريخ الإسلامي والأحداث السياسية حتى عصر المؤلف.',
                 'quantity'       => 4,
                 'price'          => 12.00,
+                'cover'          => 'books/23.jpg',
             ],
             [
                 'category_id'    => $history->id,
@@ -306,41 +347,33 @@ class BookSeeder extends Seeder
                 'description_ar' => 'يغطي تاريخ العالم الإسلامي حتى القرن السابع الهجري، بما في ذلك الحروب الصليبية والغزو المغولي.',
                 'quantity'       => 2,
                 'price'          => 14.00,
+                'cover'          => 'books/24.jpg',
+            ],
+            [
+                'category_id'    => $history->id,
+                'title'          => 'The Art of War',
+                'title_ar'       => 'فن الحرب',
+                'author'         => 'Sun Tzu',
+                'author_ar'      => 'سون تزو',
+                'description'    => 'A classic treatise on strategy, planning, and leadership.',
+                'description_ar' => 'أطروحة كلاسيكية في الاستراتيجية والتخطيط والقيادة.',
+                'quantity'       => 7,
+                'price'          => 6.00,
+                'cover'          => 'books/25.jpg',
             ],
 
-            // --- Science (5 books) ---
+            // --- Science (4 books) ---
             [
                 'category_id'    => $science->id,
-                'title'          => 'A Brief History of Time',
-                'title_ar'       => 'تاريخ موجز للزمن',
-                'author'         => 'Stephen Hawking',
-                'author_ar'      => 'ستيفن هوكينغ',
-                'description'    => 'A simplified explanation of black holes, time, and the origins of the universe.',
-                'description_ar' => 'شرح مبسّط للثقوب السوداء والزمن ونشأة الكون.',
-                'quantity'       => 6,
-                'price'          => 10.50,
-            ],
-            [
-                'category_id'    => $science->id,
-                'title'          => 'Cosmos',
-                'title_ar'       => 'الكون',
-                'author'         => 'Carl Sagan',
-                'author_ar'      => 'كارل ساغان',
-                'description'    => 'A scientific journey exploring space, galaxies, and humanity’s place in the universe.',
-                'description_ar' => 'رحلة علمية تستكشف الفضاء والمجرات ومكانة الإنسان في الكون.',
-                'quantity'       => 4,
-                'price'          => 11.50,
-            ],
-            [
-                'category_id'    => $science->id,
-                'title'          => 'Astrophysics for People in a Hurry',
-                'title_ar'       => 'الفيزياء الفلكية للأشخاص المستعجلين',
-                'author'         => 'Neil deGrasse Tyson',
-                'author_ar'      => 'نيل ديغراس تايسون',
-                'description'    => 'A quick and accessible introduction to space, time, and cosmic physics.',
-                'description_ar' => 'مقدمة سريعة وسهلة الفهم حول الفضاء والزمن والفيزياء الكونية.',
-                'quantity'       => 0,
-                'price'          => 9.50,
+                'title'          => 'The Structure of Scientific Revolutions',
+                'title_ar'       => 'بنية الثورات العلمية',
+                'author'         => 'Thomas S. Kuhn',
+                'author_ar'      => 'توماس س. كون',
+                'description'    => 'How science shifts from one "paradigm" to another through crises, rather than through simple, linear accumulation.',
+                'description_ar' => 'يشرح كيف ينتقل العلم من نموذج فكري إلى آخر عبر الثورات العلمية لا بالتراكم الخطي فقط.',
+                'quantity'       => 3,
+                'price'          => 9.00,
+                'cover'          => 'books/26.jpg',
             ],
             [
                 'category_id'    => $science->id,
@@ -352,41 +385,45 @@ class BookSeeder extends Seeder
                 'description_ar' => 'تأملات علمية وفلسفية مبسّطة حول أسرار الحياة والعلوم الطبيعية.',
                 'quantity'       => 5,
                 'price'          => 7.00,
+                'cover'          => 'books/27.jpg',
             ],
             [
                 'category_id'    => $science->id,
-                'title'          => 'The Structure of Scientific Revolutions',
-                'title_ar'       => 'بنية الثورات العلمية',
-                'author'         => 'Thomas Kuhn',
-                'author_ar'      => 'توماس كون',
-                'description'    => 'How science shifts from one "paradigm" to another through crises, rather than through simple, linear accumulation.',
-                'description_ar' => 'يشرح كيف ينتقل العلم من نموذج فكري إلى آخر عبر الثورات العلمية لا بالتراكم الخطي فقط.',
-                'quantity'       => 3,
-                'price'          => 9.00,
+                'title'          => 'Discrete Mathematics',
+                'title_ar'       => 'الرياضيات المتقطعة',
+                'author'         => 'Azzam Abdulrahman Suri',
+                'author_ar'      => 'عزام عبد الرحمن صري',
+                'description'    => 'Foundational concepts in logic, sets, relations, graphs, and combinatorics for computer science.',
+                'description_ar' => 'مفاهيم أساسية في المنطق والمجموعات والعلاقات والرسوم البيانية والتركيبات لعلوم الحاسوب.',
+                'quantity'       => 6,
+                'price'          => 11.50,
+                'cover'          => 'books/28.jpg',
+            ],
+            [
+                'category_id'    => $science->id,
+                'title'          => 'Bees and Apitherapy: Honey, Propolis, and Venom',
+                'title_ar'       => 'النحل والتداوي بعسله وعكبره وسمه',
+                'author'         => 'Hani Armoush',
+                'author_ar'      => 'هاني عرموش',
+                'description'    => 'A reference on bee biology and traditional/scientific applications of honey, propolis, and bee venom.',
+                'description_ar' => 'مرجع يتناول بيولوجيا النحل واستخدامات العسل والعكبر وسم النحل من منظور علمي وتطبيقي.',
+                'quantity'       => 4,
+                'price'          => 10.00,
+                'cover'          => 'books/29.webp',
             ],
 
-            // --- Religious (6 books) ---
-            [
-                'category_id'    => $religious->id,
-                'title'          => 'Show yourself; let me look at you',
-                'title_ar'       => 'أرني أنظر إليك',
-                'author'         => 'Khawla Hamdi',
-                'author_ar'      => 'خولة حمدي',
-                'description'    => 'A social and philosophical novel, exploring the tension between faith and doubt, and the quest for meaning.',
-                'description_ar' => 'رواية اجتماعية وفلسفية تستكشف الصراع بين الإيمان والشك والبحث عن المعنى.',
-                'quantity'       => 5,
-                'price'          => 10.00,
-            ],
+            // --- Religious (7 books) ---
             [
                 'category_id'    => $religious->id,
                 'title'          => 'You Are Also a Companion',
-                'title_ar'       => 'وأنتِ أيضاً صحابية',
+                'title_ar'       => 'أنتِ أيضاً صحابية',
                 'author'         => 'Adham Sharqawi',
                 'author_ar'      => 'أدهم شرقاوي',
                 'description'    => 'Literary reflections and inspiring stories highlighting the lives, strength, and faith of female companions.',
                 'description_ar' => 'تأملات أدبية وقصص ملهمة تسلّط الضوء على حياة الصحابيات وقوة إيمانهن.',
                 'quantity'       => 12,
                 'price'          => 8.50,
+                'cover'          => 'books/30.jpg',
             ],
             [
                 'category_id'    => $religious->id,
@@ -398,6 +435,7 @@ class BookSeeder extends Seeder
                 'description_ar' => 'كتاب بأسلوب قصصي دافئ يربط قيم وأخلاق الصحابيات بواقع الحياة المعاصرة.',
                 'quantity'       => 15,
                 'price'          => 9.00,
+                'cover'          => 'books/31.jpg',
             ],
             [
                 'category_id'    => $religious->id,
@@ -409,6 +447,7 @@ class BookSeeder extends Seeder
                 'description_ar' => 'تأملات روحية ولغوية في أسماء الله الحسنى وأثرها المطمئن في الحياة اليومية.',
                 'quantity'       => 6,
                 'price'          => 7.50,
+                'cover'          => 'books/32.jpg',
             ],
             [
                 'category_id'    => $religious->id,
@@ -420,6 +459,7 @@ class BookSeeder extends Seeder
                 'description_ar' => 'دليل عملي وروحي يستكشف عادات المحافظين على الصلاة وكيفية المواظبة عليها.',
                 'quantity'       => 5,
                 'price'          => 8.00,
+                'cover'          => 'books/33.jpg',
             ],
             [
                 'category_id'    => $religious->id,
@@ -431,13 +471,47 @@ class BookSeeder extends Seeder
                 'description_ar' => 'سيرة نبوية شاملة ومرتّبة زمنياً تتناول حياة النبي محمد ﷺ ومواقفه وأثره.',
                 'quantity'       => 10,
                 'price'          => 14.00,
+                'cover'          => 'books/34.jpg',
             ],
-
+            [
+                'category_id'    => $religious->id,
+                'title'          => 'In the Company of the Beloved',
+                'title_ar'       => 'في صحبة الحبيب',
+                'author'         => 'Kifah Abu Hinnoud',
+                'author_ar'      => 'كفاح أبو هنود',
+                'description'    => 'Reflections and narratives from the Prophetic biography focusing on closeness, ethics, and spiritual companionship.',
+                'description_ar' => 'تأملات ووقفات من السيرة النبوية تركز على الاقتداء والخلق والصحبة الإيمانية.',
+                'quantity'       => 7,
+                'price'          => 9.50,
+                'cover'          => 'books/35.jpg.webp',
+            ],
+            [
+                'category_id'    => $religious->id,
+                'title'          => 'Gardens of the Righteous',
+                'title_ar'       => 'رياض الصالحين',
+                'author'         => 'Yahya ibn Sharaf al-Nawawi',
+                'author_ar'      => 'الإمام يحيى بن شرف النووي',
+                'description'    => 'A classic compilation of authentic Hadith organized by chapters on manners, worship, and character.',
+                'description_ar' => 'موسوعة حديثية جامعة مرتّبة على الأبواب في الآداب والعبادات والأخلاق وتزكية النفس.',
+                'quantity'       => 9,
+                'price'          => 13.00,
+                'cover'          => 'books/36.png.webp',
+            ],
         ];
 
-
+        File::ensureDirectoryExists(storage_path('app/public/books'));
 
         foreach ($books as $book) {
+            if (!empty($book['cover'])) {
+                $filename = basename($book['cover']);
+                $source = database_path('seeders/covers/' . $filename);
+                $destination = storage_path('app/public/books/' . $filename);
+
+                if (File::exists($source)) {
+                    File::copy($source, $destination);
+                }
+            }
+
             Book::updateOrCreate(
                 ['title' => $book['title']],
                 $book
