@@ -19,7 +19,7 @@ class BookSeeder extends Seeder
         $religious = Category::where('name', 'Religious')->first();
 
         $books = [
-            // --- Novels (8 books) ---
+            // --- Novels (9 books) ---
             [
                 'category_id'    => $novels->id,
                 'title'          => 'Land of Zikola',
@@ -46,15 +46,15 @@ class BookSeeder extends Seeder
             ],
             [
                 'category_id'    => $novels->id,
-                'title'          => 'Crime and Punishment',
-                'title_ar'       => 'الجريمة والعقاب',
-                'author'         => 'Fyodor Dostoevsky',
-                'author_ar'      => 'فيودور دوستويفسكي',
-                'description'    => 'A socio-psychological and socio-philosophical novel within the crime genre.',
-                'description_ar' => 'رواية نفسية وفلسفية اجتماعية عميقة تتناول الصراع الداخلي بعد ارتكاب الجريمة.',
-                'quantity'       => 6,
-                'price'          => 5.00,
-                'cover'          => 'books/3.jpg',
+                'title'          => 'Palestine: The Lover and the Beloved',
+                'title_ar'       => 'فلسطين العاشقة والمعشوق',
+                'author'         => 'Abdullah Ghalib Al-Barghouti',
+                'author_ar'      => 'عبد الله غالب البرغوثي',
+                'description'    => 'A prison memoir and literary narrative reflecting on resilience, identity, and devotion to Palestine.',
+                'description_ar' => 'سرد أدبي وتوثيقي من وحي تجربة الأسر يتناول الصمود والهوية والارتباط بفلسطين.',
+                'quantity'       => 5,
+                'price'          => 10.50,
+                'cover'          => 'books/6.jpg',
             ],
             [
                 'category_id'    => $novels->id,
@@ -82,15 +82,15 @@ class BookSeeder extends Seeder
             ],
             [
                 'category_id'    => $novels->id,
-                'title'          => 'Palestine: The Lover and the Beloved',
-                'title_ar'       => 'فلسطين العاشقة والمعشوق',
-                'author'         => 'Abdullah Ghalib Al-Barghouti',
-                'author_ar'      => 'عبد الله غالب البرغوثي',
-                'description'    => 'A prison memoir and literary narrative reflecting on resilience, identity, and devotion to Palestine.',
-                'description_ar' => 'سرد أدبي وتوثيقي من وحي تجربة الأسر يتناول الصمود والهوية والارتباط بفلسطين.',
-                'quantity'       => 5,
-                'price'          => 10.50,
-                'cover'          => 'books/6.jpg',
+                'title'          => 'Crime and Punishment',
+                'title_ar'       => 'الجريمة والعقاب',
+                'author'         => 'Fyodor Dostoevsky',
+                'author_ar'      => 'فيودور دوستويفسكي',
+                'description'    => 'A socio-psychological and socio-philosophical novel within the crime genre.',
+                'description_ar' => 'رواية نفسية وفلسفية اجتماعية عميقة تتناول الصراع الداخلي بعد ارتكاب الجريمة.',
+                'quantity'       => 6,
+                'price'          => 5.00,
+                'cover'          => 'books/3.jpg',
             ],
             [
                 'category_id'    => $novels->id,
@@ -115,6 +115,18 @@ class BookSeeder extends Seeder
                 'quantity'       => 4,
                 'price'          => 11.50,
                 'cover'          => 'books/8.jpg',
+            ],
+            [
+                'category_id'    => $novels->id,
+                'title'          => '11:11',
+                'title_ar'       => '11:11',
+                'author'         => 'Youssef Ramadan',
+                'author_ar'      => 'يوسف رمضان',
+                'description'    => 'A contemporary Arabic novel exploring fate, coincidences, and emotional turning points in human life.',
+                'description_ar' => 'رواية عربية معاصرة تتناول الأقدار والمصادفات والتحولات النفسية والإنسانية في حياة الإنسان.',
+                'quantity'       => 6,
+                'price'          => 9.50,
+                'cover'          => 'books/37.jpg.webp',
             ],
 
             // --- Programming (5 books) ---
