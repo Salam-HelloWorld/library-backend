@@ -15,9 +15,10 @@ class BookResource extends JsonResource
         $author = ($isAr && !empty($this->author_ar)) ? $this->author_ar : $this->author;
         $description = ($isAr && !empty($this->description_ar)) ? $this->description_ar : $this->description;
 
-        $coverUrl = !empty($this->cover)
-            ? asset('storage/' . ltrim($this->cover, '/'))
-            : null;
+        $coverUrl = null;
+        if (!empty($this->cover)) {
+            $coverUrl = url('/api/v1/media/' . ltrim($this->cover, '/'));
+        }
 
         $createdAt = $this->created_at?->toDateTimeString();
 

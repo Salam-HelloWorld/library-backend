@@ -24,11 +24,11 @@ class ProfileResource extends JsonResource
                 $imageUrl = $cleanPath;
             } elseif (str_starts_with($cleanPath, 'images/')) {
                 // صور السيدر الثابتة في public/images/profiles/
-                $imageUrl = asset($cleanPath);
+                $imageUrl = url('/api/v1/media/' . $cleanPath);
             } else {
                 // صور مرفوعة من المستخدم في storage/app/public/
                 $cleanPath = preg_replace('#^(storage/|public/)#', '', $cleanPath);
-                $imageUrl = asset('storage/' . $cleanPath);
+                $imageUrl = url('/api/v1/media/' . $cleanPath);
             }
         }
 

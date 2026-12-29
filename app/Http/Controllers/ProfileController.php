@@ -7,6 +7,7 @@ use App\Http\Resources\ProfileResource;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Models\OrderItem;
 
 class ProfileController extends Controller
 {
@@ -17,8 +18,12 @@ class ProfileController extends Controller
         $user = $request->user();
 
         $user->load('profile')->loadCount('orders');
-        $user->borrowed_books_count = 0;
-        $user->favorites_count = 0;
+
+        $user->borrowed_books_count = (int) OrderItem::whereHas('order', function ($query) use ($user) {
+            $query->where('user_id', $user->id);
+        })->sum('quantity');
+
+        $user->favorites_count = $user->favoriteBooks()->count();
 
         return $this->success([
             'message' => 'Profile retrieved successfully!',
@@ -58,8 +63,12 @@ class ProfileController extends Controller
         }
 
         $user->load('profile')->loadCount('orders');
-        $user->borrowed_books_count = 0;
-        $user->favorites_count = 0;
+
+        $user->borrowed_books_count = (int) OrderItem::whereHas('order', function ($query) use ($user) {
+            $query->where('user_id', $user->id);
+        })->sum('quantity');
+
+        $user->favorites_count = $user->favoriteBooks()->count();
 
         return $this->success([
             'message' => 'Profile updated successfully!',

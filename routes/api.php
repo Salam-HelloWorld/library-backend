@@ -9,8 +9,10 @@ use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MediaController;
 
 Route::prefix('v1')->group(function () {
+    Route::get('/media/{path}', [MediaController::class, 'show'])->where('path', '.*');
 
     // 1. المصادقة العامة 
     Route::prefix('auth')->group(function () {
